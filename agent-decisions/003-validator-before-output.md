@@ -13,7 +13,7 @@ Agent outputs can contain:
 Shipping unvalidated output erodes user trust.
 
 ## Decision
-Every output that reaches the user must pass through the Validator agent first. No exceptions.
+Every output that reaches the user must pass through the Validator agent first. For writes and irreversible actions the Validator is not enough; gate those in code (ADR-006).
 
 ## Consequences
 **Positive:**
@@ -25,7 +25,7 @@ Every output that reaches the user must pass through the Validator agent first. 
 **Negative:**
 - Adds latency (one extra LLM call)
 - Validator can be overly conservative (false FAILs)
-- Increases token cost by ~20-30%
+- Increases token cost (one extra call per output; measure it in your own pipeline)
 
 ## Alternatives Considered
 - **Validate only high-stakes outputs**: Saves cost but inconsistent quality

@@ -3,6 +3,8 @@
 ## Status
 Accepted
 
+> **Note (Dec 2026):** Azure AI Foundry has since been renamed Microsoft Foundry. The decision is unchanged.
+
 ## Context
 A production agent has to call models and tools from inside a hosted runtime
 (a CI pipeline, a managed agent runtime). The naive path is to hand the runner

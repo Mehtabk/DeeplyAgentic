@@ -1,7 +1,7 @@
 # Lessons from Building Production Agents
 
 > Field notes from building the same agent end-to-end on two independent stacks
-> (AWS Bedrock AgentCore and Azure AI Foundry, 2026). Recorded because every lesson
+> (AWS Bedrock AgentCore and Azure AI Foundry (now Microsoft Foundry), 2026). Recorded because every lesson
 > held *identically* on both — which is what makes them architecture principles, not
 > vendor trivia. See also ADR-005 (keyless deploy) and ADR-006 (grounding + gating).
 
@@ -57,6 +57,7 @@ code path blocks the action even when the model is fully compromised.
   gate the action), they don't filter the input.
 - Content leakage and write actions are separate risks — a model can read a secret
   out loud without ever calling a write tool. Guard both.
+- Dec 2026: AWS AgentCore policy and Strands Box enforce rules outside agent code ([AWS re:Invent 2026 recap](https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/)). The principle holds across vendors.
 
 ## 5. Keyless identity is a chain, not a key
 
@@ -72,7 +73,7 @@ model path and the tool/data path. See ADR-005.
 None of these are about a particular model or cloud. They are about **where control
 lives**: in the tool metadata, in the code-level gate, in the credential boundary.
 Get those right and the model underneath becomes a swappable detail — which is
-exactly what you want when three new frontier models can ship in a single week.
+exactly what you want when new frontier models ship every few weeks.
 
 ---
 
