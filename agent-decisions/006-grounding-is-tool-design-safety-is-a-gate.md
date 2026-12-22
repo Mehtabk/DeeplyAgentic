@@ -3,6 +3,8 @@
 ## Status
 Accepted
 
+> **Note (Dec 2026):** Azure AI Foundry has since been renamed Microsoft Foundry. The decision is unchanged.
+
 ## Context
 Two failure modes recur in agent projects, and both are usually blamed on the
 model when they are actually architecture problems:
@@ -53,5 +55,6 @@ gate is security.
   the prompt.
 
 ## Related
+- [`gate-demo/`](../gate-demo/) — runnable, standard-library-only demo of this decision: the same scripted weak model writes with no gate and is blocked with a gate.
 - ADR-003 (Validator before output) — the same instinct, applied to correctness.
 - The Guardrails Layer: constraints baked in, not bolted on.
