@@ -3,7 +3,6 @@
 </p>
 
 <p align="center">
-  <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <img src="https://img.shields.io/github/stars/Mehtabk/DeeplyAgentic?style=flat&color=8b5cf6" alt="Stars">
   <img src="https://img.shields.io/github/last-commit/Mehtabk/DeeplyAgentic?color=10b981" alt="Last Commit">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="License">
@@ -22,7 +21,14 @@
 
 ---
 
-## 🆕 What's New (Oct 2026)
+## 🆕 What's New (Dec 2026)
+
+- **[ADR-007: Retrieval quality is measured, not scored](./agent-decisions/007-retrieval-quality-is-measured-not-scored.md)** — what you embed decides what you can find, the embedding model is a contract, and similarity scores rank but are not confidence.
+- **[Pattern: Evals as a release gate](./patterns/evals-as-release-gate.md)** with a runnable, standard-library-only example in [`evals/`](./evals/retrieval_eval_example.py).
+- **[Platform Snapshot — Dec 2026](./comparisons/model-snapshot-2026-12.md)** — dated, one source per row: MCP spec 2026-07-28, A2A 1.0, framework status (AutoGen is archived).
+- Corrections: removed the "updated weekly" claims, replaced the Trending table with a dated, sourced list, and re-sourced the Key Stats.
+
+### Earlier (Oct 2026)
 
 - **[ADR-005: Keyless deploy with pipeline-bound identity](./agent-decisions/005-keyless-deploy-pipeline-identity.md)** — why hosted agents should authenticate as a short-lived pipeline identity, not a runner-held API key. Validated on AWS Bedrock AgentCore *and* Azure AI Foundry.
 - **[ADR-006: Grounding is a tool-design choice; safety is a gate, not a prompt](./agent-decisions/006-grounding-is-tool-design-safety-is-a-gate.md)** — two failure modes (hallucination, prompt injection) reframed as architecture decisions, proven deterministically on two stacks.
@@ -31,18 +37,17 @@
 
 ---
 
-## 🔥 Trending
+## 🔎 Worth evaluating (as of 2026-12-22)
 
-| Project | Why it matters |
-|---------|---------------|
-| [SkillSpector](https://github.com/nvidia/skillspector) | NVIDIA's security scanner for agent skills — found malicious intent in 5% of bundles. Scan before you install. |
-| [Skills Best Practices](https://github.com/mgechev/skills-best-practices) | The definitive guide to structuring agent skills — folder conventions, lazy loading, description triggers |
-| [AI Engineering From Scratch](https://github.com/rohitg00/ai-engineering-from-scratch) | 230+ lessons across 20 phases — from linear algebra to autonomous agent swarms. Free. |
-| [Claude Code Talks](https://youtube.com/playlist?list=PLmWCw1CzcFinm44PAkEoR2glf-iNPhulP) | 15 sessions from Anthropic's Code w/ Claude 2026 — subagents, MCP, scaling patterns |
-| [Odysseus](https://github.com/pewdiepie-archdaemon/odysseus) | Self-hosted AI workspace — chat, agents, deep research, email, calendar, memory — 65k ⭐ |
-| [Deep Agents](https://github.com/langchain-ai/deep-agents) | LangChain's open-source Claude Code alternative — any LLM, $0, sub-agents, memory, checkpointing via LangGraph |
-| [Mirage](https://github.com/strukto-ai/mirage) | Virtual filesystem that mounts S3, Drive, Slack, Gmail, GitHub, Notion, Postgres under one root — agents use bash, zero API translation |
-| [CodeGraph](https://github.com/optave/ops-codegraph-tool) | MCP server that cuts Claude Code tool calls by 92% — pre-indexes your codebase into a knowledge graph |
+A short list to evaluate, not to adopt blindly. Star counts are GitHub API values read on 2026-12-22 and measure attention, not fitness; check maintenance and licence yourself.
+
+| Project | Why it matters | Source |
+|---------|---------------|--------|
+| SkillSpector | NVIDIA's scanner for agent skills. Its README reports likely malicious intent in 5.2% and vulnerabilities in 26.1% of a 31,132-skill analyzed subset. ~30.3k stars. | [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) |
+| Deep Agents | LangChain's batteries-included agent harness (sub-agents, memory, planning). ~32.2k stars. | [langchain-ai/deepagents](https://github.com/langchain-ai/deepagents) |
+| CodeGraph | MCP server that pre-indexes a codebase into a knowledge graph. Its README claims 88% fewer tool calls (vendor benchmark, not independently reproduced). | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) |
+| Mirage | Virtual filesystem that mounts S3, Drive, Slack, GitHub and databases under one root for agents. Marked experimental in its README. ~4.1k stars. | [strukto-ai/mirage](https://github.com/strukto-ai/mirage) |
+| Odysseus | Self-hosted AI workspace (chat, agents, research, memory). ~96.5k stars. Its security page advises against running it as a public, unauthenticated service. | [odysseus-dev/odysseus](https://github.com/odysseus-dev/odysseus) |
 
 ---
 
@@ -68,12 +73,12 @@ uv run multi_agent_pipeline.py
 | [**⚡ Quickstart**](./quickstart/) | Run a multi-agent pipeline (Planner → Executor → Validator) in 5 minutes. |
 | [**📚 The Agentic Stack**](./the-agentic-stack/) | Curated tools for production agent systems — organized by architecture layer. |
 | [**🧠 Agent Prompts**](./agent-prompts/) | Production-ready system prompts — Planner, Executor, Validator, Orchestrator, Summarizer. |
-| [**🔍 Comparisons**](./comparisons/) | Side-by-side framework comparison: CrewAI vs AutoGen vs LangGraph vs OpenAI SDK vs Mastra. |
+| [**🔍 Comparisons**](./comparisons/) | Side-by-side framework comparison: CrewAI vs AutoGen (archived) vs LangGraph vs OpenAI SDK vs Mastra, plus Strands and a dated platform snapshot. |
 | [**✅ Checklists**](./checklists/) | Pre-launch checklist for agent systems. Don't ship without it. |
 | [**📐 Diagrams**](./diagrams/) | Copy-paste Mermaid diagrams for agent architectures. |
 | [**📝 Agent Decisions**](./agent-decisions/) | Architecture Decision Records (ADRs) for agent systems. |
 | [**🔁 Patterns**](./patterns/) | Reusable architectural patterns — cost routing, the 8 canonical agent architectures, decision matrix. |
-| [**📖 Reading List**](./reading-list/) | Curated papers, reports, talks, and courses. Updated weekly. |
+| [**📖 Reading List**](./reading-list/) | Curated papers, reports, talks, and courses. Updated periodically, see dates. |
 
 ---
 
@@ -106,15 +111,17 @@ flowchart TB
 
 ---
 
-## Key Stats (Oct 2026)
+## Key Stats (Dec 2026)
+
+Every row links to a Gartner page and carries its date. Gartner's site blocked automated fetches when these were checked, so the wording follows the search-result text of each page. Open the link before quoting a figure.
 
 | Stat | Source |
 |------|--------|
-| Only 17% of organizations have deployed AI agents — but 60%+ plan to within two years | Gartner 2026 CIO Survey |
-| 40%+ of agentic AI projects will be cancelled by end of 2027 (cost, unclear value, weak controls) | Gartner |
-| Fewer than 10% of agentic deployments deliver robust ROI today | Gartner |
-| Agentic AI software spend projected to reach $985B by 2030 (62.7% CAGR from 2025) | Gartner |
-| Purpose-built AI agent software spend: $206.5B in 2026, up 139% YoY | Gartner |
+| Only 17% of organizations have deployed AI agents today, while more than 60% expect to within two years | [Gartner article](https://www.gartner.com/en/articles/hype-cycle-for-artificial-intelligence) (seen Oct 2026) |
+| Over 40% of agentic AI projects will be canceled by end of 2027 (escalating costs, unclear business value, inadequate risk controls). A June 2025 prediction, not a 2026 measurement | [Gartner press release, 2025-06-25](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) |
+| Fewer than 10% of agentic AI deployments deliver robust ROI, in a review of nearly 1,000 case studies | [Gartner article](https://www.gartner.com/en/articles/agentic-ai-next-hurdle-is-cost) (seen Oct 2026) |
+| Agentic AI software spend projected to reach $985B by 2030 (62.7% CAGR, 2025 to 2030) | [Gartner document 7455226](https://www.gartner.com/en/documents/7455226) (Feb 2026) |
+| 35% of organizations restrict AI to a few production areas and remain in the pilot phase (298 technology leaders, June to Aug 2026) | [Gartner press release, 2026-12-08](https://www.gartner.com/en/newsroom/press-releases/2026-12-08-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase) |
 
 > The adoption gap is the whole point: demand is near-universal, but most projects
 > stall on missing architecture, runaway cost, and absent guardrails — exactly the
@@ -126,9 +133,9 @@ flowchart TB
 
 | | |
 |---|---|
-| 💼 [LinkedIn](https://www.linkedin.com/company/deeplyagentic) | Architecture breakdowns, tool reviews, and weekly agent ecosystem updates |
+| 💼 [LinkedIn](https://www.linkedin.com/company/deeplyagentic) | Architecture breakdowns, and tool reviews |
 | 🌐 [Website](https://www.deeplyagentic.com) | Landing page and resource hub |
-| 📰 [Changelog](./CHANGELOG.md) | Weekly updates to the repo |
+| 📰 [Changelog](./CHANGELOG.md) | Dated list of changes to the repo |
 
 > **Want to be featured?** If you're using DeeplyAgentic patterns in production, open a PR to add your story.
 

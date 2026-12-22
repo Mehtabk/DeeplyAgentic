@@ -71,14 +71,14 @@ If a lower-tier model fails or produces low-confidence output:
 
 ## Cost Impact
 
-Based on a typical week running our Planner → Executor → Validator pipeline:
+Illustrative example for a Planner → Executor → Validator pipeline (round numbers for the arithmetic, not measurements):
 
 | Without routing | With routing | Savings |
 |-----------------|--------------|---------|
 | All-frontier: ~$84/week | Mixed tiers: ~$23/week | **73% reduction** |
 
 Most tasks are Tier 1 or 2. Frontier intelligence is only needed ~15% of the time.
-*(Illustrative figures from a Planner → Executor → Validator pipeline; your numbers depend on current model pricing.)*
+*(Illustrative only. Your numbers depend on your task mix and current model pricing; measure your own.)*
 
 ## When NOT to Route
 
@@ -88,5 +88,5 @@ Most tasks are Tier 1 or 2. Frontier intelligence is only needed ~15% of the tim
 
 ## Related
 
-- [ADR-004: Why Fable 5 for long-running tasks](../agent-decisions/004-fable5-for-long-running-tasks.md)
+- [ADR-004 (June 2026 snapshot)](../agent-decisions/004-fable5-for-long-running-tasks.md)
 - [ADR-001: Separate Planner and Executor](../agent-decisions/001-separate-planner-executor.md)

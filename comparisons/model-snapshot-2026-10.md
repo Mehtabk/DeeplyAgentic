@@ -1,5 +1,7 @@
 # Frontier Model Snapshot — Oct 2026
 
+> **Superseded by [2026-12](./model-snapshot-2026-12.md)** for protocols, frameworks and platforms. The model rows below are an unsourced point-in-time record.
+
 > ⚠️ **Read this first.** This is a *dated snapshot*, not a live leaderboard. In late
 > September 2026 three frontier models shipped inside a ten-day window, and
 > independent benchmarks did not agree on a single winner. By the time you read this

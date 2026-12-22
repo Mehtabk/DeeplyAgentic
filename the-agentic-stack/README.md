@@ -27,12 +27,13 @@ Routes requests to the right agent. Coordinates multi-agent workflows. Governs o
 | Tool | Description | Link |
 |------|-------------|------|
 | AWS Agent Squad | Multi-agent orchestration framework | [GitHub](https://github.com/awslabs/multi-agent-orchestrator) |
-| OpenAI Swarm | Lightweight multi-agent patterns | [GitHub](https://github.com/openai/swarm) |
+| OpenAI Swarm | Lightweight multi-agent patterns (educational; see the OpenAI Agents SDK for production) | [GitHub](https://github.com/openai/swarm) |
 | Claude Flow | Multi-agent orchestration for Claude | [GitHub](https://github.com/ruvnet/claude-code-flow) |
 | Microsoft Copilot Studio | Enterprise multi-agent orchestration | [Docs](https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/) |
 | LangGraph | Stateful agent workflows | [GitHub](https://github.com/langchain-ai/langgraph) |
 | CrewAI | Role-based multi-agent framework | [GitHub](https://github.com/crewAIInc/crewAI) |
-| AutoGen | Multi-agent conversation framework | [GitHub](https://github.com/microsoft/autogen) |
+| AutoGen *(archived)* | Multi-agent conversation framework. Its README says it is archived with no bug fixes, security fixes or new features, and points to Microsoft Agent Framework. Not for new builds. | [GitHub](https://github.com/microsoft/autogen) |
+| Microsoft Agent Framework | AutoGen's successor from Microsoft | [GitHub](https://github.com/microsoft/agent-framework) |
 
 ## Layer 3: Agents (Skills + Memory)
 
@@ -41,7 +42,7 @@ Individual agents with domain expertise, memory, and reasoning capabilities.
 | Tool | Description | Link |
 |------|-------------|------|
 | Claude Code | Agentic coding in terminal | [Docs](https://docs.anthropic.com/en/docs/claude-code) |
-| Claude Fable 5 | Mythos-class model for autonomous multi-hour tasks — parallel subagents, vision-only reasoning, novel research | [Announcement](https://www.anthropic.com/news/claude-fable-5-mythos-5) |
+| Frontier models | Model names age within weeks, so none are listed here. Treat the model as a config value. | [Dated platform snapshot](../comparisons/model-snapshot-2026-12.md) |
 | OpenAI Agents SDK | Build agents with tools and handoffs | [GitHub](https://github.com/openai/openai-agents-python) |
 | Agno | Lightweight, high-performance agents | [GitHub](https://github.com/agno-agi/agno) |
 | Mastra | TypeScript agent framework | [GitHub](https://github.com/mastra-ai/mastra) |
@@ -59,7 +60,7 @@ Connect agents to external systems via standardized protocols.
 | Awesome MCP Servers | Collection of MCP servers | [GitHub](https://github.com/punkpeye/awesome-mcp-servers) |
 | MCP Agent | Build agents using MCP workflows | [GitHub](https://github.com/lastmile-ai/mcp-agent) |
 | Composio | 250+ tool integrations for agents | [GitHub](https://github.com/ComposioHQ/composio) |
-| CodeGraph | MCP server that pre-indexes codebases — cuts tool calls by 92% | [GitHub](https://github.com/optave/ops-codegraph-tool) |
+| CodeGraph | MCP server that pre-indexes codebases into a knowledge graph. README claims 88% fewer tool calls (vendor benchmark) | [GitHub](https://github.com/colbymchenry/codegraph) |
 | Transformer Explainer | Interactive GPT-2 visualization in browser — understand what's inside | [GitHub](https://github.com/poloclub/transformer-explainer) |
 
 ## Layer 1: Guardrails
@@ -75,12 +76,12 @@ Hard constraints, quality hooks, and human-in-the-loop escalation.
 
 ---
 
-## Key Stats (May 2026)
+## Key Stats (Dec 2026)
 
-- 80% of enterprise apps shipped in Q1 2026 embed at least one AI agent (Gartner)
-- 1,600+ agents per enterprise expected by end of 2026 (IBM)
-- 40% of agentic AI projects predicted to be cancelled by 2027 without proper architecture (Gartner)
-- 1,445% surge in multi-agent system inquiries Q1 2024 → Q2 2025 (Gartner)
+Same figures and sources as the [main README](../README.md#key-stats-dec-2026). The May 2026 figures (80% of apps, 1,600+ agents, 1,445% inquiry surge) had no primary source and were removed.
+
+- Only 17% of organizations have deployed AI agents; more than 60% expect to within two years ([Gartner](https://www.gartner.com/en/articles/hype-cycle-for-artificial-intelligence))
+- Over 40% of agentic AI projects will be canceled by end of 2027 because of escalating costs, unclear business value or inadequate risk controls; a June 2025 prediction ([Gartner, 2025-06-25](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027))
 
 ---
 

@@ -1,27 +1,28 @@
 # Framework Comparisons
 
-> The most comprehensive side-by-side comparison of AI agent frameworks. Updated Oct 2026.
+> The most comprehensive side-by-side comparison of AI agent frameworks. Updated Dec 2026. See also the [dated platform snapshot](./model-snapshot-2026-12.md).
 >
 > ⭐ Star this repo if you find it useful — it helps others discover it.
 
 ---
 
-> **Landscape shift to know (late 2026):** Microsoft moved **AutoGen into maintenance
-> mode** (Oct 2025); its successor, **Microsoft Agent Framework 1.0**, reached GA in
-> April 2026 — treat AutoGen as legacy for new builds. **LangGraph** is now 1.0/1.1 GA
-> and **CrewAI** hit 1.0 GA. **OpenAI** graduated Swarm into the production **Agents SDK**.
-> **Google ADK** shipped across multiple languages for enterprise. The AutoGen community
-> also forked into **AG2**. Pick for where a project is *going*, not where the hype was.
+> **Landscape shift to know (Dec 2026):** Microsoft's **AutoGen is archived** (its README
+> says no bug fixes, no security fixes, no new features, and points to
+> [Microsoft Agent Framework](https://github.com/microsoft/agent-framework)); treat it as
+> legacy and do not start new builds on it. The community fork **AG2** continues
+> separately (not re-checked in Dec 2026). **OpenAI Agents SDK** is on a stable 0.x line;
+> a 1.0 rewrite is still alpha, so do not assume a 1.0 GA. Pick for where a project is
+> *going*, not where the hype was. Details and sources: [platform snapshot](./model-snapshot-2026-12.md).
 
 ---
 
-## Multi-Agent Orchestration Frameworks (Oct 2026)
+## Multi-Agent Orchestration Frameworks (Dec 2026)
 
-| Feature | CrewAI | AutoGen *(maintenance)* | LangGraph | OpenAI Agents SDK | Mastra |
+| Feature | CrewAI | AutoGen *(archived)* | LangGraph | OpenAI Agents SDK | Mastra |
 |---------|--------|---------|-----------|-------------------|--------|
 | **Language** | Python | Python | Python | Python | TypeScript |
-| **Status (Oct 2026)** | 1.0 GA | ⚠️ Maintenance → see Microsoft Agent Framework 1.0 | 1.0 / 1.1 GA | GA (ex-Swarm) | Active |
-| **Stars** (approx) | ~51K | ~58K | ~32K | ~26K | ~24K |
+| **Latest release (2026-12-22)** | 1.15.x | ⚠ Archived → see Microsoft Agent Framework | 1.3.x | 0.29.x stable (1.0 in alpha) | 1.x (`@mastra/core`) |
+| **Stars** (GitHub API, 2026-12-22, approx) | ~62K | ~62K | ~47K | ~31K | ~30K |
 | **Approach** | Role-based crews | Conversations | State machines | Handoffs | Workflows |
 | **Multi-agent** | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ✅ Native |
 | **MCP Support** | ✅ | ⚠️ Partial | ✅ | ✅ | ✅ |
@@ -40,10 +41,10 @@
 
 Not in the grid above because it takes a different stance worth calling out on its own.
 
-**[Strands Agents](https://github.com/strands-agents)** — AWS's open-source SDK (Apache 2.0,
+**[Strands Agents](https://github.com/strands-agents/harness-sdk)** (repository moved to `strands-agents/harness-sdk`) — AWS's open-source SDK (Apache 2.0,
 Python + TypeScript), **model-driven**: you give the model a prompt and tools and let it plan
 its own reasoning loop, instead of wiring an explicit graph or crew. Model-agnostic (Bedrock
-by default, runs anywhere — laptop, container, Lambda, EC2). The **Strands *harness*** (Sept 2026)
+by default, runs anywhere — laptop, container, Lambda, EC2). The **Strands *harness*** (Sept 2026, vendor-reported benchmarks)
 ships a fully assembled agent with benchmarked defaults for prompt, tools, memory, sessions and
 context — idea to production in one import.
 
@@ -59,14 +60,14 @@ context — idea to production in one import.
 ```
 Need it running in 1 hour?           → OpenAI Agents SDK or CrewAI
 Building for production scale?       → LangGraph
-Research or complex reasoning?       → LangGraph (AutoGen is now maintenance-mode)
+Research or complex reasoning?       → LangGraph (AutoGen is archived)
 TypeScript / Node.js team?           → Mastra
 Role-based agent teams?              → CrewAI
 Need full control over state?        → LangGraph
 Want the model to own the loop?      → Strands Agents
 Want the simplest possible API?      → OpenAI Agents SDK
 Enterprise with existing LangChain?  → LangGraph
-Microsoft / Semantic Kernel shop?    → Microsoft Agent Framework 1.0
+Microsoft / Semantic Kernel shop?    → Microsoft Agent Framework
 ```
 
 ---
@@ -76,7 +77,7 @@ Microsoft / Semantic Kernel shop?    → Microsoft Agent Framework 1.0
 | Framework | License | Hosting | Hidden Costs |
 |-----------|---------|---------|--------------|
 | CrewAI OSS | MIT | Self-host | Free (AMP platform is paid) |
-| AutoGen | MIT | Self-host | Free |
+| AutoGen (archived) | MIT | Self-host | Free, but no fixes or security patches |
 | LangGraph | MIT | Self-host or LangSmith Cloud | LangSmith paid for production tracing |
 | OpenAI SDK | MIT | Self-host | Locked to OpenAI models (pay per token) |
 | Mastra | MIT | Self-host or Vercel | Free |
@@ -101,9 +102,9 @@ Microsoft / Semantic Kernel shop?    → Microsoft Agent Framework 1.0
 | Pattern | Description | Best Framework | Example |
 |---------|-------------|----------------|---------|
 | Sequential | A → B → C | OpenAI Agents SDK | Research → Write → Review |
-| Fan-out / Fan-in | Split → parallel → merge | LangGraph, AutoGen | Analyze 5 docs simultaneously |
+| Fan-out / Fan-in | Split → parallel → merge | LangGraph | Analyze 5 docs simultaneously |
 | Hierarchical | Manager delegates to workers | CrewAI | PM assigns tasks to specialists |
-| Conversation | Agents discuss until consensus | AutoGen | Debate → agree on answer |
+| Conversation | Agents discuss until consensus | Microsoft Agent Framework (AutoGen's successor) | Debate → agree on answer |
 | State machine | Explicit transitions | LangGraph | Draft → Review → Approve → Publish |
 | Loop with exit | Retry until quality passes | LangGraph, CrewAI | Generate → Validate → (retry or done) |
 
@@ -201,7 +202,7 @@ Answer these 4 questions:
 | Do I need it working today? | CrewAI or OpenAI SDK |
 | Do I need deterministic control over agent flow? | LangGraph |
 | Is my team TypeScript-first? | Mastra |
-| Am I building a research prototype? | AutoGen |
+| Am I building a research prototype? | LangGraph or Microsoft Agent Framework |
 
 Still unsure? Start with **CrewAI**. It has the lowest barrier to entry and you can always migrate later.
 
@@ -212,7 +213,7 @@ Still unsure? Start with **CrewAI**. It has the lowest barrier to entry and you 
 | Framework | Repo | Docs |
 |-----------|------|------|
 | CrewAI | [GitHub](https://github.com/crewAIInc/crewAI) | [docs.crewai.com](https://docs.crewai.com) |
-| AutoGen | [GitHub](https://github.com/microsoft/autogen) | [microsoft.github.io/autogen](https://microsoft.github.io/autogen) |
+| AutoGen (archived) | [GitHub](https://github.com/microsoft/autogen) | [microsoft.github.io/autogen](https://microsoft.github.io/autogen) |
 | LangGraph | [GitHub](https://github.com/langchain-ai/langgraph) | [langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph) |
 | OpenAI SDK | [GitHub](https://github.com/openai/openai-agents-python) | [openai.github.io/openai-agents-python](https://openai.github.io/openai-agents-python) |
 | Mastra | [GitHub](https://github.com/mastra-ai/mastra) | [mastra.ai/docs](https://mastra.ai/docs) |
@@ -230,4 +231,4 @@ Framework missing or info outdated? Open a PR. Keep it factual — no marketing 
 
 ---
 
-*Last updated: 2026-10-29*
+*Last updated: 2026-12-22*

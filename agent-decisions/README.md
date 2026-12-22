@@ -43,6 +43,10 @@ What else did we evaluate?
 | 1 | [Separate Planner and Executor agents](./001-separate-planner-executor.md) | Accepted |
 | 2 | [Use MCP for all tool connections](./002-mcp-for-tools.md) | Accepted |
 | 3 | [Validator runs before every user-facing output](./003-validator-before-output.md) | Accepted |
+| 4 | [Why Claude Fable 5 for long-running tasks](./004-fable5-for-long-running-tasks.md) | Accepted (June 2026, model names are point-in-time) |
+| 5 | [Deploy agents with pipeline-bound identity, not runner-held keys](./005-keyless-deploy-pipeline-identity.md) | Accepted |
+| 6 | [Grounding is a tool-design choice; safety is a gate, not a prompt](./006-grounding-is-tool-design-safety-is-a-gate.md) | Accepted |
+| 7 | [Retrieval quality is measured, not scored](./007-retrieval-quality-is-measured-not-scored.md) | Accepted (Dec 2026) |
 
 ---
 

@@ -4,6 +4,28 @@ All notable changes to DeeplyAgentic are documented here.
 
 ---
 
+## [2026-12-22]
+
+### Added
+- `agent-decisions/007-retrieval-quality-is-measured-not-scored.md` — ADR-007: what you embed decides what you can find, the embedding model is a contract, scores rank but are not confidence, judge with query sets and nDCG/MAP/Precision@k.
+- `patterns/evals-as-release-gate.md` — pattern for judged-query release gates with thresholds and re-embed on model change.
+- `evals/retrieval_eval_example.py` and `evals/README.md` — standard-library-only retrieval eval that exits non-zero below a threshold.
+- `comparisons/model-snapshot-2026-12.md` — dated platform snapshot (protocols, frameworks, platforms), one source per row, no model versions.
+- ADR index rows 4 to 6 in `agent-decisions/README.md` (missing so far) and row 7.
+- "Worth evaluating (as of 2026-12-22)" list in the README: 5 rows, each with a source link.
+
+### Changed
+- AutoGen is marked archived (was "maintenance mode"); Microsoft Agent Framework linked as successor. Framework release lines, MCP spec revision (2026-07-28) and A2A 1.0 updated in comparisons, patterns and the reading list.
+- Key Stats re-sourced with a Gartner link and date per row; the $206.5B row and the May 2026 stats in `the-agentic-stack` were removed because no primary source was found.
+- Star counts re-read from the GitHub API on 2026-12-22 and labelled approximate.
+- Corrected the Deep Agents link (`langchain-ai/deepagents`), CodeGraph (`colbymchenry/codegraph`, vendor-claimed 88% fewer tool calls), SkillSpector (5.2% of 31,132 analyzed skills) and Odysseus (`odysseus-dev/odysseus`).
+- `patterns/cost-routing.md`: cost example reworded as illustrative.
+
+### Removed
+- "Trending" table (stale, partly wrong), the `awesome.re` badge (repo is not listed) and the "weekly" update claims.
+
+---
+
 ## [2026-10-29]
 
 ### Added

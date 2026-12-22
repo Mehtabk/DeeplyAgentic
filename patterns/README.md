@@ -5,7 +5,8 @@
 | Pattern | Description |
 |---------|-------------|
 | [Architecture Patterns](./architecture-patterns.md) | The 8 canonical agent patterns — ReAct, Reflexion, Supervisor–Worker, Role-Based, Debate, Verifier–Critic, Graph-Based, Swarm. Decision matrix + framework support. |
-| [Cost Routing](./cost-routing.md) | Route tasks to the cheapest model that can handle them. Save 70%+ on inference costs. |
+| [Cost Routing](./cost-routing.md) | Route tasks to the cheapest model that can handle them. Illustrative savings example included. |
+| [Evals as a Release Gate](./evals-as-release-gate.md) | Run judged queries on every change and block promotion below a threshold. Example: [`evals/retrieval_eval_example.py`](../evals/retrieval_eval_example.py). |
 
 ## Contributing
 

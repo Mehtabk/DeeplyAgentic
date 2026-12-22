@@ -42,7 +42,7 @@ After each output, the agent critiques its own reasoning and refines the answer.
 
 **Best for:** Tasks where factual accuracy is critical — legal, financial, code review.
 **Failure mode:** Expensive compute. Set max reflection iterations (2–3 is usually enough).
-**Frameworks:** LangGraph (native), AutoGen.
+**Frameworks:** LangGraph (native), AutoGen (archived, see [comparisons](../comparisons/README.md)).
 
 ```
 ┌──────────┐     ┌──────────┐     ┌──────────┐
@@ -58,7 +58,7 @@ A supervisor agent decomposes tasks and delegates to specialized workers.
 
 **Best for:** Complex multi-step workflows, research pipelines, software development.
 **Failure mode:** Supervisor bottleneck — if it fails, everything fails.
-**Frameworks:** LangGraph (subgraphs), CrewAI, AutoGen.
+**Frameworks:** LangGraph (subgraphs), CrewAI, AutoGen (archived).
 
 ```
                 ┌──────────────┐
@@ -87,7 +87,7 @@ Two or more agents produce competing outputs. A judge selects the best reasoning
 
 **Best for:** High-stakes decisions, factual verification, legal/medical reasoning.
 **Failure mode:** Debate without clear evaluation criteria is inconclusive.
-**Frameworks:** AutoGen (group chat mode).
+**Frameworks:** AutoGen (group chat mode; archived, Microsoft Agent Framework is the successor).
 
 ## Pattern 6 — Verifier–Critic
 
@@ -129,7 +129,7 @@ Agents self-organize without a central supervisor. Each agent decides which agen
 
 **Best for:** Dynamic, exploratory tasks where the workflow can't be predefined.
 **Failure mode:** Hard to debug, trace, or govern at scale.
-**Frameworks:** OpenAI Agents SDK (Swarm reference), AutoGen.
+**Frameworks:** OpenAI Agents SDK (Swarm reference), AutoGen (archived).
 
 ## Decision Matrix — Which Pattern to Use
 
@@ -146,7 +146,7 @@ Agents self-organize without a central supervisor. Each agent decides which agen
 
 ## Framework Support Matrix
 
-| Pattern | LangGraph | CrewAI | AutoGen | OpenAI SDK |
+| Pattern | LangGraph | CrewAI | AutoGen (archived) | OpenAI SDK |
 |---------|-----------|--------|---------|------------|
 | ReAct | ✅ Strong | ✅ | ✅ | ✅ Strong |
 | Reflexion | ✅ Native | ⚠️ | ✅ | ⚠️ |
@@ -189,6 +189,7 @@ This is the architecture behind the DeeplyAgentic stack:
 ## Related
 
 - [Cost Routing Pattern](./cost-routing.md) — route to cheapest capable model
+- [Evals as a Release Gate](./evals-as-release-gate.md) — block promotion below a measured threshold
 - [ADR-001: Separate Planner and Executor](../agent-decisions/001-separate-planner-executor.md)
 - [ADR-003: Validator Before Output](../agent-decisions/003-validator-before-output.md)
 - [The Agentic Stack](../the-agentic-stack/README.md)
