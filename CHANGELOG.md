@@ -13,6 +13,10 @@ All notable changes to DeeplyAgentic are documented here.
 - `comparisons/model-snapshot-2026-12.md` — dated platform snapshot (protocols, frameworks, platforms), one source per row, no model versions.
 - ADR index rows 4 to 6 in `agent-decisions/README.md` (missing so far) and row 7.
 - "Worth evaluating (as of 2026-12-22)" list in the README: 5 rows, each with a source link.
+- `gate-demo/` — standard-library-only, deterministic demo of ADR-006 (human approval gate vs injected write) with 8 unit tests.
+- CI (`.github/workflows/ci.yml`): retrieval eval gate, gate-demo tests and a link check (`.github/scripts/check_links.sh`).
+- `assets/social-preview.png` and `.html` (the owner uploads the image in repo Settings).
+- Quickstart dependencies pinned (`openai-agents>=0.29,<1.0`, optional `ollama` extra, `[dependency-groups]` dev tools).
 
 ### Changed
 - AutoGen is marked archived (was "maintenance mode"); Microsoft Agent Framework linked as successor. Framework release lines, MCP spec revision (2026-07-28) and A2A 1.0 updated in comparisons, patterns and the reading list.
@@ -20,6 +24,11 @@ All notable changes to DeeplyAgentic are documented here.
 - Star counts re-read from the GitHub API on 2026-12-22 and labelled approximate.
 - Corrected the Deep Agents link (`langchain-ai/deepagents`), CodeGraph (`colbymchenry/codegraph`, vendor-claimed 88% fewer tool calls), SkillSpector (5.2% of 31,132 analyzed skills) and Odysseus (`odysseus-dev/odysseus`).
 - `patterns/cost-routing.md`: cost example reworded as illustrative.
+- Quickstart is now a sequential Planner → Executor → Validator pipeline (a handoff did not force the Validator to run); API-key and Ollama checks, `OLLAMA_MODEL` override.
+- Prompt hardening: Validator, Executor and Summarizer treat reviewed content as data; Executor gets approval and idempotency rules; Executor no longer reports an invented "time taken".
+- Dated notes on ADR-002 (MCP spec 2026-07-28), ADR-004 (figures not re-verified), ADR-005 and ADR-006 (Microsoft Foundry rename); ADR-003 unsourced claims removed; lessons updated.
+- Launch checklist: new controls for code-level gates, scoped identities, MCP and skill supply chain, online evals.
+- Link redirects updated (Claude Code docs, NeMo Guardrails, Agent Squad, Claude Flow, OpenSandbox, contextual retrieval, AgentCore release notes, LangChain blog); diagram titles no longer show escaped emoji.
 
 ### Removed
 - "Trending" table (stale, partly wrong), the `awesome.re` badge (repo is not listed) and the "weekly" update claims.

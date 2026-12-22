@@ -21,19 +21,24 @@
 
 ---
 
+**For:** engineers and architects building AI agent systems. **Inside:** a runnable multi-agent quickstart, architecture decision records (ADRs), reusable patterns, starter prompts, a launch checklist, framework comparisons and a curated tool list.
+
+## Start here
+
+1. **Run it:** [`quickstart/`](./quickstart/) (local Ollama or OpenAI, Planner → Executor → Validator).
+2. **Read the decisions:** the [ADR index](./agent-decisions/README.md) and the [lessons from building production agents](./agent-decisions/lessons-building-production-agents.md).
+3. **Reuse the patterns:** [`patterns/`](./patterns/).
+
+---
+
 ## 🆕 What's New (Dec 2026)
 
-- **[ADR-007: Retrieval quality is measured, not scored](./agent-decisions/007-retrieval-quality-is-measured-not-scored.md)** — what you embed decides what you can find, the embedding model is a contract, and similarity scores rank but are not confidence.
-- **[Pattern: Evals as a release gate](./patterns/evals-as-release-gate.md)** with a runnable, standard-library-only example in [`evals/`](./evals/retrieval_eval_example.py).
-- **[Platform Snapshot — Dec 2026](./comparisons/model-snapshot-2026-12.md)** — dated, one source per row: MCP spec 2026-07-28, A2A 1.0, framework status (AutoGen is archived).
-- Corrections: removed the "updated weekly" claims, replaced the Trending table with a dated, sourced list, and re-sourced the Key Stats.
+- **[`gate-demo/`](./gate-demo/)** — runnable, standard-library-only demo of ADR-006: a scripted weak model writes with no gate and is blocked with one.
+- **[ADR-007: Retrieval quality is measured, not scored](./agent-decisions/007-retrieval-quality-is-measured-not-scored.md)** and the [evals-as-release-gate pattern](./patterns/evals-as-release-gate.md) with a runnable example in [`evals/`](./evals/retrieval_eval_example.py).
+- **[Platform Snapshot, Dec 2026](./comparisons/model-snapshot-2026-12.md)** — dated, one source per row.
+- The quickstart is now a sequential pipeline, and the agent prompts and launch checklist were hardened.
 
-### Earlier (Oct 2026)
-
-- **[ADR-005: Keyless deploy with pipeline-bound identity](./agent-decisions/005-keyless-deploy-pipeline-identity.md)** — why hosted agents should authenticate as a short-lived pipeline identity, not a runner-held API key. Validated on AWS Bedrock AgentCore *and* Azure AI Foundry.
-- **[ADR-006: Grounding is a tool-design choice; safety is a gate, not a prompt](./agent-decisions/006-grounding-is-tool-design-safety-is-a-gate.md)** — two failure modes (hallucination, prompt injection) reframed as architecture decisions, proven deterministically on two stacks.
-- **[Lessons from Building Production Agents](./agent-decisions/lessons-building-production-agents.md)** — five field lessons that held identically on AWS and Azure: interfaces over implementations, tool-metadata as the control plane, grounding, gated safety, keyless identity.
-- **[Frontier Model Snapshot — Oct 2026](./comparisons/model-snapshot-2026-10.md)** — a *dated* model comparison, honest that it ages fast; the durable takeaway is model-agnostic architecture.
+Earlier (Oct 2026): [ADR-005](./agent-decisions/005-keyless-deploy-pipeline-identity.md) (keyless deploy), [ADR-006](./agent-decisions/006-grounding-is-tool-design-safety-is-a-gate.md) (grounding and gates), [lessons](./agent-decisions/lessons-building-production-agents.md) and the dated [Oct 2026 model snapshot](./comparisons/model-snapshot-2026-10.md). All older entries: [CHANGELOG](./CHANGELOG.md). CI runs on push (retrieval eval gate, gate-demo tests, link check).
 
 ---
 
@@ -72,7 +77,8 @@ uv run multi_agent_pipeline.py
 |---------|-------------|
 | [**⚡ Quickstart**](./quickstart/) | Run a multi-agent pipeline (Planner → Executor → Validator) in 5 minutes. |
 | [**📚 The Agentic Stack**](./the-agentic-stack/) | Curated tools for production agent systems — organized by architecture layer. |
-| [**🧠 Agent Prompts**](./agent-prompts/) | Production-ready system prompts — Planner, Executor, Validator, Orchestrator, Summarizer. |
+| [**🧠 Agent Prompts**](./agent-prompts/) | Starter system prompts (test and gate them before production) — Planner, Executor, Validator, Orchestrator, Summarizer. |
+| [**🚧 Gate demo**](./gate-demo/) | Runnable demo of ADR-006: an injected write succeeds with no gate and is blocked by a code-level approval gate. Scripted model, not evidence about real models. |
 | [**🔍 Comparisons**](./comparisons/) | Side-by-side framework comparison: CrewAI vs AutoGen (archived) vs LangGraph vs OpenAI SDK vs Mastra, plus Strands and a dated platform snapshot. |
 | [**✅ Checklists**](./checklists/) | Pre-launch checklist for agent systems. Don't ship without it. |
 | [**📐 Diagrams**](./diagrams/) | Copy-paste Mermaid diagrams for agent architectures. |
