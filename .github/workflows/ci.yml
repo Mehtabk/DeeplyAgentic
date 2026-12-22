@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1" # weekly, Monday 06:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Retrieval eval gate (exits 1 below threshold)
+        run: python3 evals/retrieval_eval_example.py
+      - name: Retrieval eval self-check
+        run: python3 evals/retrieval_eval_example.py --self-check
+      - name: Gate demo tests (only if gate-demo/ exists)
+        run: |
+          if [ -d gate-demo ]; then
+            python3 -m unittest discover -s gate-demo -v
+          else
+            echo "gate-demo/ not present, skipping"
+          fi
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check markdown links
+        run: bash .github/scripts/check_links.sh
