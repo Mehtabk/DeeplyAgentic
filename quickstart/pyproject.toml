@@ -10,15 +10,22 @@ authors = [
 ]
 
 dependencies = [
-    "openai-agents>=0.1.0",
+    # 1.0 is an alpha rewrite (Dec 2026); revisit when it is GA
+    "openai-agents>=0.29,<0.30",
+]
+
+[project.optional-dependencies]
+# multi_agent_pipeline_ollama.py imports ollama; the original file did not declare it
+ollama = [
+    "ollama>=0.6,<0.7",
 ]
 
 [project.urls]
 Homepage = "https://github.com/Mehtabk/DeeplyAgentic"
 LinkedIn = "https://www.linkedin.com/company/deeplyagentic"
 
-[tool.uv]
-dev-dependencies = [
-    "pytest>=8.0",
-    "ruff>=0.4",
+[dependency-groups]
+dev = [
+    "pytest>=9.0,<10",
+    "ruff>=0.17,<0.18",
 ]

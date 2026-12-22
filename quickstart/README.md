@@ -8,12 +8,13 @@ Run a Planner → Executor → Validator pipeline entirely on your machine. Free
 
 ```bash
 # Install Ollama and pull a model
-brew install ollama && ollama pull llama3.1:8b
+brew install ollama && ollama pull llama3.1:8b   # or set OLLAMA_MODEL to use another model
 
 # Run
 cd quickstart
 pip install ollama
 python multi_agent_pipeline_ollama.py
+# or: uv run --extra ollama multi_agent_pipeline_ollama.py
 ```
 
 That's it. Zero API keys. Zero cost. Everything stays on your machine.
@@ -42,10 +43,10 @@ uv run multi_agent_pipeline.py
 
 Both options implement the same 4-layer architecture:
 
-1. **Orchestrator** receives a task and routes it
+1. **Orchestrator** (the sequential code in `main()`) passes the task along
 2. **Planner** breaks it into steps
 3. **Executor** runs each step
-4. **Validator** checks the output before delivery
+4. **Validator** checks the output; both scripts run it after the Executor, every time
 
 ```
 Task → 🎯 Orchestrator → 🧠 Planner → ⚡ Executor → 🔍 Validator → ✅ Output
@@ -61,7 +62,7 @@ See the full architecture in [The Agentic Stack](../the-agentic-stack/).
 |---|---|---|
 | **Cost** | Free | Pay per token |
 | **Privacy** | 100% local | Data sent to OpenAI |
-| **Quality** | Good (8B model) | Best (frontier model) |
+| **Quality** | Good (small local model) | Best (frontier model) |
 | **Speed** | Depends on hardware | Fast |
 | **Setup** | `brew install ollama` | Need API key |
 | **Best for** | Learning, privacy, offline | Production, complex tasks |
