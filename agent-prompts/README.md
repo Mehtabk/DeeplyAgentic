@@ -1,6 +1,6 @@
 # Agent Prompts
 
-> Production-ready prompts for AI agent systems — organized by role.
+> Starter system prompts for AI agent systems, organized by role. Test and gate them before production.
 
 These aren't chat prompts. They're system instructions for agents that plan, execute, validate, and orchestrate.
 
@@ -18,7 +18,7 @@ These aren't chat prompts. They're system instructions for agents that plan, exe
 
 1. Pick the role your agent needs
 2. Copy the system prompt
-3. Adapt the `[CONTEXT]` placeholders to your domain
+3. Adapt the rules and output format to your domain
 4. Deploy as system instructions in your agent framework
 
 ## Contributing
