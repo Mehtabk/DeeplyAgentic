@@ -14,9 +14,9 @@
 - [ ] Escalation paths exist (agent → human) for every critical flow
 
 ### Prompts & Instructions
-- [ ] System prompts are versioned and stored in code (not hardcoded in app)
+- [ ] System prompts are versioned in source control and loaded from config, not scattered through app code
 - [ ] Output formats are specified (not "do your best")
-- [ ] Each prompt has been tested with adversarial inputs
+- [ ] Each prompt has been tested with adversarial inputs (a passing prompt test is not a substitute for a code-level gate)
 - [ ] Token limits are accounted for in long conversations
 
 ### Tools & Connections
@@ -31,6 +31,11 @@
 - [ ] PII detection is in place
 - [ ] Cost limits are set (max tokens per request, per session, per day)
 - [ ] Human-in-the-loop triggers are defined for high-stakes actions
+- [ ] Safety-critical actions are gated in code (policy engine, sandbox, approval step), not only in the prompt
+- [ ] No agent combines untrusted input, a secret in context and an external action without a gate
+- [ ] Agents authenticate with short-lived scoped identities, not static API keys (ADR-005)
+- [ ] MCP servers and agent skills are pinned, scanned and reviewed before use; tool descriptions are treated as untrusted input
+- [ ] Online evals run on production traffic, so silent retrieval or quality decay is caught
 
 ---
 

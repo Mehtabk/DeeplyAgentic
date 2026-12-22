@@ -27,7 +27,7 @@ its docs state the formulas.
 ## Rationale
 
 **What you embed decides what you can find.**
-Anthropic's [Contextual Retrieval research](https://www.anthropic.com/news/contextual-retrieval)
+Anthropic's [Contextual Retrieval research](https://www.anthropic.com/research/contextual-retrieval)
 reports that traditional chunking often destroys context. Measured on top-20
 retrieval across several domains, with one embedding model, the rate of *failed
 top-20 retrievals* fell from 5.7% to 3.7% with contextual embeddings, to 2.9% with

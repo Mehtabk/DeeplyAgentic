@@ -67,7 +67,7 @@ The gate logic is vendor-neutral and runs in any CI. Some platforms offer manage
 evaluation. For example, Amazon Bedrock AgentCore documents online, batch and
 dataset evaluation, with LLM-as-judge on traces
 ([Evaluations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html),
-[release history](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/doc-history.html)).
+[release history](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html)).
 The fail-closed rule (block on regression) is a pipeline design you add yourself,
 not a documented product feature.
 For OpenSearch retrieval metrics see

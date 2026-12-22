@@ -26,9 +26,9 @@ Routes requests to the right agent. Coordinates multi-agent workflows. Governs o
 
 | Tool | Description | Link |
 |------|-------------|------|
-| AWS Agent Squad | Multi-agent orchestration framework | [GitHub](https://github.com/awslabs/multi-agent-orchestrator) |
+| Agent Squad | Multi-agent orchestration framework (originally from AWS Labs, now maintained as 2FastLabs/agent-squad) | [GitHub](https://github.com/2FastLabs/agent-squad) |
 | OpenAI Swarm | Lightweight multi-agent patterns (educational; see the OpenAI Agents SDK for production) | [GitHub](https://github.com/openai/swarm) |
-| Claude Flow | Multi-agent orchestration for Claude | [GitHub](https://github.com/ruvnet/claude-code-flow) |
+| Claude Flow | Multi-agent orchestration for Claude | [GitHub](https://github.com/ruvnet/ruflo) |
 | Microsoft Copilot Studio | Enterprise multi-agent orchestration | [Docs](https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/) |
 | LangGraph | Stateful agent workflows | [GitHub](https://github.com/langchain-ai/langgraph) |
 | CrewAI | Role-based multi-agent framework | [GitHub](https://github.com/crewAIInc/crewAI) |
@@ -41,7 +41,7 @@ Individual agents with domain expertise, memory, and reasoning capabilities.
 
 | Tool | Description | Link |
 |------|-------------|------|
-| Claude Code | Agentic coding in terminal | [Docs](https://docs.anthropic.com/en/docs/claude-code) |
+| Claude Code | Agentic coding in terminal | [Docs](https://code.claude.com/docs/en/overview) |
 | Frontier models | Model names age within weeks, so none are listed here. Treat the model as a config value. | [Dated platform snapshot](../comparisons/model-snapshot-2026-12.md) |
 | OpenAI Agents SDK | Build agents with tools and handoffs | [GitHub](https://github.com/openai/openai-agents-python) |
 | Agno | Lightweight, high-performance agents | [GitHub](https://github.com/agno-agi/agno) |
@@ -70,7 +70,7 @@ Hard constraints, quality hooks, and human-in-the-loop escalation.
 | Tool | Description | Link |
 |------|-------------|------|
 | Guardrails AI | Input/output validation for LLMs | [GitHub](https://github.com/guardrails-ai/guardrails) |
-| NeMo Guardrails | NVIDIA's programmable guardrails | [GitHub](https://github.com/NVIDIA/NeMo-Guardrails) |
+| NeMo Guardrails | NVIDIA's programmable guardrails | [GitHub](https://github.com/NVIDIA-NeMo/Guardrails) |
 | LLM Guard | Security toolkit for LLM interactions | [GitHub](https://github.com/protectai/llm-guard) |
 | BullshitBench | Benchmark testing if LLMs challenge nonsensical prompts instead of confidently answering | [GitHub](https://github.com/petergpt/bullshit-benchmark) |
 
@@ -90,9 +90,10 @@ Same figures and sources as the [main README](../README.md#key-stats-dec-2026). 
 Found a tool that belongs here? Open an issue or submit a PR.
 
 **Rules:**
-- Must fit one of the 4 layers
-- Must be actively maintained
+- Must fit one of the 4 layers (Orchestration, Agents, Tools, Guardrails)
+- Must be actively maintained (last commit within 6 months)
 - Include: name, one-line description, and link
+- See [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ---
 

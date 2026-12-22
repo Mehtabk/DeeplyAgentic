@@ -39,7 +39,7 @@ Updated periodically — see dates. Star this repo to follow along.
 
 | Project | Stars (approx, GitHub API, 2026-12-22) | Description |
 |---------|-------|-------------|
-| [OpenSandbox](https://github.com/alibaba/OpenSandbox) | — | Secure sandbox runtime for coding agents — Docker/K8s backends, gVisor/Kata/Firecracker isolation, egress policy, MCP server, audit trails |
+| [OpenSandbox](https://github.com/opensandbox-group/OpenSandbox) | — | Secure sandbox runtime for coding agents — Docker/K8s backends, gVisor/Kata/Firecracker isolation, egress policy, MCP server, audit trails |
 | [LiteParse v2](https://github.com/run-llama/liteparse) | — | Fastest open-source PDF parser — 457 pages in 0.7s, Rust core, 50+ doc types, runs local on Python/Node/browser/edge |
 | [Mirage](https://github.com/strukto-ai/mirage) | ~4k | Virtual filesystem mounting S3, Drive, Slack, Gmail, GitHub, Notion, Postgres — agents use bash commands, snapshot/rollback workspaces |
 | [Obsidian Second Brain](https://github.com/eugeniughelbur/obsidian-second-brain) | — | Writable agent memory via Obsidian — 43 commands, mutation over accumulation, works across Claude Code, Codex, Gemini, OpenCode |
@@ -93,7 +93,7 @@ Figures below are the publishers' own claims as of their publication dates; they
 | Name | Focus |
 |------|-------|
 | [Anthropic Research Blog](https://www.anthropic.com/research) | Agent safety, capabilities |
-| [LangChain Blog](https://blog.langchain.dev/) | Agent frameworks, LangGraph |
+| [LangChain Blog](https://www.langchain.com/blog) | Agent frameworks, LangGraph |
 | [Hugging Face Blog](https://huggingface.co/blog) | Open-source AI, trends |
 | [ByteByteGo](https://blog.bytebytego.com/) | System design + AI architecture |
 

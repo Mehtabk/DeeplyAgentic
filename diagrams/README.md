@@ -18,18 +18,18 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    subgraph Orchestration["\ud83c\udfaf Orchestration Layer"]
+    subgraph Orchestration["Orchestration Layer"]
         Router[Router] --> Coordinator[Coordinator]
     end
-    subgraph Agents["\ud83e\udde0 Agent Layer"]
+    subgraph Agents["Agent Layer"]
         A1[Planner] --> A2[Executor]
         A2 --> A3[Validator]
     end
-    subgraph Tools["\ud83d\udd0c Tool Layer - MCP"]
+    subgraph Tools["Tool Layer - MCP"]
         T1[APIs] --> T2[Databases]
         T2 --> T3[External Services]
     end
-    subgraph Guardrails["\ud83d\udee1\ufe0f Guardrails"]
+    subgraph Guardrails["Guardrails Layer"]
         G1[Input Validation] --> G2[Output Checks]
         G2 --> G3[Human Escalation]
     end

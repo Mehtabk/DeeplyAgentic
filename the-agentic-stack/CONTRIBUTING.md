@@ -6,7 +6,7 @@ Thanks for helping make this resource better!
 
 1. Fork this repo
 2. Add your tool to the appropriate layer in `README.md`
-3. Follow the format: `| Tool Name | One-line description | [GitHub](link) |`
+3. Follow the format: `| Tool Name | One-line description | [GitHub/Docs](link) |`
 4. Submit a PR
 
 ## Rules
